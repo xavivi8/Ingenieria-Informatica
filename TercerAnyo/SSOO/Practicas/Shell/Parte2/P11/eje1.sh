@@ -4,16 +4,23 @@
 
 if [ ${#} -eq 0 ];then
 	while IFS= read -r linea;do
-		echo "${linea}"
-		uid=$(echo ${linea} | cut -d: -f3)
-		uid2="${linea#*:*:}"
-		uid2="${uid2%%*:}"
-		echo "${uid2}"
+		#uid=$(echo ${linea} | cut -d: -f3)
+		uid="${linea#*:*:}"
+		uid="${uid%%:*}"
 		if [[ ${uid} -ge 1000 ]];then
-			dir_usu=$(echo ${linea} | cut -d: -f6 | cut -d/ -f2)
+			#dir_usu=$(echo ${linea} | cut -d: -f6 | cut -d/ -f2)
+			#echo "${linea}"
+			dir_usu="${linea#*:*:*:*:*:}"
+			dir_usu="${dir_usu%:*}"
+			dir_usu="${dir_usu#/*}"
+			dir_usu="${dir_usu%%/*}"
+#			echo "dir usu2: ${dir_usu}"
 			if [[ ${dir_usu} != "home" ]];then
-				usu=$(echo ${linea} | cut -d: -f5)
+				#usu=$(echo ${linea} | cut -d: -f5)
+				usu="${linea#*:*:*:*:}"
+				usu="${usu%%:*}"
 				echo "El usuario ${usu} si directorio no esta en home, esta en ${dir_usu}"
+#				echo "${uid}"
 			fi
 		fi
 	done < /etc/passwd
