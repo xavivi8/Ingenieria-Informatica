@@ -9,7 +9,7 @@ secCen=0
 while IFS= read -r linea;do
 	if [ -f "${ruta}/${linea}" ];then
 		read -r primera < "${ruta}/${linea}"
-		if [[ "${primera]" == "#!/"* ]];then
+		if [[ "${primera}" == "#!/"* ]];then
 			nombre="${linea%.*}"
 			n_nombre="${nombre}.${secCen}${secDec}${sec}.sh"
 			sec=$(( ${sec}+1 ))
