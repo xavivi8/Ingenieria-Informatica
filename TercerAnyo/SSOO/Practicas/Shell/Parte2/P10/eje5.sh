@@ -14,7 +14,7 @@ if [ ${#} -gt 0 ];then
 				encontrado=$(( ${encontrado}+1 ))
 			fi
 		done < "${ruta}"
-		if [ ${encontrado -eq  0 ];then
+		if [ ${encontrado} -eq  0 ];then
 			echo "El argumento ${arg} no es un gid valido"
 		else
 			valido=$(( ${valido}+1 ))
